@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استبيان: أثر البيئة التسويقية الإلكترونية على قرار العميل في خدمات التشطيبات — قنا</title>
+<style>
+  :root { --ink:#1b2733; --muted:#5b6b7a; --line:#d8dee5; --brand:#0f4c81; --bg:#f5f7fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Tahoma, Arial, sans-serif; line-height:1.7; }
+  .wrap { max-width:760px; margin:0 auto; padding:18px 14px 60px; }
+  header { background:var(--brand); color:#fff; padding:22px 16px; border-radius:0 0 14px 14px; }
+  header h1 { margin:0 0 6px; font-size:20px; line-height:1.5; }
+  header p { margin:0; font-size:13.5px; opacity:.92; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 16px 18px; margin-top:16px; }
+  .note { font-size:13.5px; color:var(--muted); }
+  h2 { font-size:16px; margin:0 0 10px; color:var(--brand); }
+  .hint { font-size:13px; color:var(--muted); margin:0 0 12px; }
+  .q { padding:12px 0; border-bottom:1px dashed var(--line); }
+  .q:last-child { border-bottom:0; }
+  .q .t { font-size:14.5px; margin:0 0 8px; }
+  .opts { display:flex; flex-wrap:wrap; gap:10px 16px; }
+  .opts label { display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer; }
+  .scale { display:grid; grid-template-columns:1fr repeat(5, 44px); gap:6px; align-items:center; }
+  .scale .stmt { font-size:14px; }
+  .scale .h { font-size:11.5px; color:var(--muted); text-align:center; line-height:1.25; }
+  .scale label { display:flex; justify-content:center; padding:6px 0; }
+  input[type=radio] { width:18px; height:18px; accent-color:var(--brand); }
+  textarea { width:100%; min-height:90px; padding:10px; font:inherit; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  .legend { display:grid; grid-template-columns:1fr repeat(5, 44px); gap:6px; font-size:11.5px; color:var(--muted); margin-bottom:6px; }
+  button { width:100%; margin-top:18px; padding:14px; font:inherit; font-size:16px; font-weight:700; color:#fff; background:var(--brand); border:0; border-radius:10px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .err { color:#b3261e; font-size:13.5px; margin-top:10px; display:none; }
+  .done { display:none; text-align:center; padding:30px 10px; }
+  .done h2 { font-size:20px; }
+  footer { text-align:center; font-size:12px; color:var(--muted); margin-top:22px; }
+  @media (max-width:560px) {
+    .scale, .legend { grid-template-columns:1fr repeat(5, 38px); }
+    .scale .stmt { font-size:13.5px; }
+    header h1 { font-size:17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>استبيان: أثر البيئة التسويقية الإلكترونية على قرار العميل في خدمات التشطيبات — دراسة ميدانية في قنا</h1>
+    <p>بحث علمي — مقرر التجارة الإلكترونية والتسويق الدولي، إعداد م. محمود قوتلي</p>
+  </header>
+
+  <div class="card">
+    <h2>قبل ما تبدأ</h2>
+    <p class="note">الغرض: هذا الاستبيان جزء من بحث علمي في مقرر التجارة الإلكترونية والتسويق الدولي، وهدفه معرفة أي عناصر البيئة التسويقية الإلكترونية لمكاتب التشطيبات تؤثر فعلاً في قرار العميل في محافظة قنا. مفيش إجابة صح وإجابة غلط، والمطلوب رأيك زي ما بتعيشه.</p>
+    <p class="note">السرية: الاستبيان مجهول تماماً — مفيش اسم ولا رقم تليفون ولا أي بيانات تدل عليك، والردود بتتجمع وتتحلل مجمعة وتُستخدم في البحث العلمي بس.</p>
+    <p class="note">الوقت: من 3 إلى 4 دقايق. إكمالك للاستبيان معناه موافقتك على المشاركة، ولك أنك تمتنع عن أي سؤال.</p>
+  </div>
+
+  <form id="f">
+    <div class="card">
+      <h2>أولاً: بيانات عامة</h2>
+      <div class="q">
+        <p class="t">1) النوع</p>
+        <div class="opts">
+          <label><input type="radio" name="النوع" value="ذكر" required> ذكر</label>
+          <label><input type="radio" name="النوع" value="أنثى"> أنثى</label>
+        </div>
+      </div>
+      <div class="q">
+        <p class="t">2) السن</p>
+        <div class="opts">
+          <label><input type="radio" name="السن" value="أقل من 30" required> أقل من 30</label>
+          <label><input type="radio" name="السن" value="من 30 إلى 40"> من 30 إلى 40</label>
+          <label><input type="radio" name="السن" value="من 41 إلى 50"> من 41 إلى 50</label>
+          <label><input type="radio" name="السن" value="أكثر من 50"> أكثر من 50</label>
+        </div>
+      </div>
+      <div class="q">
+        <p class="t">3) المؤهل الدراسي</p>
+        <div class="opts">
+          <label><input type="radio" name="المؤهل" value="متوسط" required> متوسط</label>
+          <label><input type="radio" name="المؤهل" value="جامعي"> جامعي</label>
+          <label><input type="radio" name="المؤهل" value="دراسات عليا"> دراسات عليا</label>
+        </div>
+      </div>
+      <div class="q">
+        <p class="t">4) الصفة</p>
+        <div class="opts">
+          <label><input type="radio" name="الصفة" value="عميل" required> عميل</label>
+          <label><input type="radio" name="الصفة" value="فني أو مشرف"> فني أو مشرف</label>
+          <label><input type="radio" name="الصفة" value="صاحب مكتب"> صاحب مكتب</label>
+        </div>
+      </div>
+      <div class="q">
+        <p class="t">5) نوع آخر مشروع تعاملت معه</p>
+        <div class="opts">
+          <label><input type="radio" name="نوع المشروع" value="سكني" required> سكني</label>
+          <label><input type="radio" name="نوع المشروع" value="تجاري"> تجاري</label>
+          <label><input type="radio" name="نوع المشروع" value="إداري"> إداري</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>طريقة الإجابة</h2>
+      <p class="hint">ضع علامة على الرقم اللي يعبّر عن رأيك: 5 = موافق بشدة، 4 = موافق، 3 = محايد، 2 = غير موافق، 1 = غير موافق بشدة.</p>
+    </div>
+
+    <div class="card" id="axes"></div>
+
+    <div class="card">
+      <h2>سؤال مفتوح (اختياري)</h2>
+      <p class="t">إيه أهم حاجة بتتمناها من المكتب قبل التعاقد ومش لاقيها؟</p>
+      <textarea name="السؤال المفتوح" placeholder="اكتب في سطرين لو تحب..."></textarea>
+    </div>
+
+    <button type="submit" id="btn">إرسال الرد</button>
+    <p class="err" id="err">حصلت مشكلة في الإرسال. جرّب تاني، أو ابعت الرد على mahmoudkowatly@gmail.com.</p>
+
+    <div class="done" id="done">
+      <h2>تم إرسال ردك، شكراً لك</h2>
+      <p class="note">رأيك وصل، وهيساعد في فهم كيف يختار العميل مكتب التشطيبات في قنا.</p>
+    </div>
+  </form>
+
+  <footer>لا يتم جمع أي بيانات تعريفية. الردود تُستخدم في بحث علمي فقط.</footer>
+</div>
+
+<script>
+const axes = [
+  { title: "ثانياً: المحور الأول — البيئة الداخلية للمكتب", key: "ب١", items: [
+    "المكتب يعرض صوراً لأعمال سابقة على صفحة أو حساب واضح يمكن الوصول إليه.",
+    "المكتب يوضح السعر أو نطاق السعر قبل التعاقد، لا بعده.",
+    "المكتب يرد على الاستفسارات بسرعة على واتساب أو الرسائل.",
+    "العاملون في المكتب يتحدثون مع العميل بوضوح واحترام.",
+    "المكتب يوثّق مراحل التنفيذ بالصور ويُرسلها للعميل أولاً بأول.",
+    "المكتب يلتزم بمواعيد الزيارة والتسليم التي وعد بها."
+  ]},
+  { title: "ثالثاً: المحور الثاني — البيئة الخارجية", key: "خ١", items: [
+    "تعليقات وآراء العملاء السابقين على الصفحة تؤثر في قراري.",
+    "المنافسون في قنا يعرضون أعمالهم وأسعارهم على الإنترنت، فأقارن بينهم.",
+    "توفّر مواد التشطيب في السوق يحدد الخيارات المتاحة لي فعلاً.",
+    "ارتفاع أسعار مواد البناء والتشطيب أثّر في قراري أو في توقيته.",
+    "سمعة مهنة المقاولات في المنطقة تجعلني أتردد قبل التعامل مع أي مكتب.",
+    "سهولة الوصول إلى المكتب (الخريطة، رقم الواتساب) تسهّل قراري."
+  ]},
+  { title: "رابعاً: المحور الثالث — قرار العميل", key: "ق١", items: [
+    "قارنت بين أكثر من مكتب قبل أن أختار.",
+    "شاهدت أعمال المكتب على الإنترنت قبل أن أتصل به.",
+    "رأي شخص أعرفه في المكتب كان أهم عندي من أي إعلان.",
+    "عرض السعر غير الواضح على الإنترنت جعلني أستبعد بعض المكاتب.",
+    "في النهاية اخترت المكتب الذي وثقت فيه، ولو لم يكن الأرخص.",
+    "أوصيت بالمكتب (أو سأوصي به) لشخص آخر بعد التجربة."
+  ]}
+];
+const labels = ["موافق بشدة","موافق","محايد","غير موافق","غير موافق بشدة"];
+const vals = [5,4,3,2,1];
+const host = document.getElementById('axes');
+let n = 0;
+axes.forEach((ax, ai) => {
+  const h = document.createElement('h2');
+  h.textContent = ax.title;
+  host.appendChild(h);
+  if (ai === 0) {
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = 'العبارات من 1 إلى 18. اختر رقماً واحداً لكل عبارة.';
+    host.appendChild(p);
+  }
+  ax.items.forEach((stmt, i) => {
+    n += 1;
+    const q = document.createElement('div');
+    q.className = 'q';
+    const t = document.createElement('p');
+    t.className = 't';
+    t.textContent = n + ') ' + stmt;
+    q.appendChild(t);
+    const sc = document.createElement('div');
+    sc.className = 'scale';
+    const s0 = document.createElement('div');
+    s0.className = 'stmt';
+    sc.appendChild(s0);
+    vals.forEach((v, vi) => {
+      const lab = document.createElement('label');
+      const r = document.createElement('input');
+      r.type = 'radio';
+      r.name = ax.key + '-' + (i + 1);
+      r.value = String(v);
+      r.required = true;
+      r.title = labels[vi];
+      lab.appendChild(r);
+      sc.appendChild(lab);
+    });
+    q.appendChild(sc);
+    host.appendChild(q);
+  });
+});
+const f = document.getElementById('f');
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btn');
+  const err = document.getElementById('err');
+  err.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'جارٍ الإرسال...';
+  const fd = new FormData(f);
+  const data = { _subject: 'رد استبيان — البيئة التسويقية الإلكترونية (قنا)', _template: 'table', _captcha: 'false' };
+  for (const [k, v] of fd.entries()) { data[k] = v; }
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/mahmoudkowatly@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('bad');
+    f.querySelectorAll('.card, button').forEach(el => el.style.display = 'none');
+    document.getElementById('done').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (ex) {
+    btn.disabled = false;
+    btn.textContent = 'إرسال الرد';
+    err.style.display = 'block';
+  }
+});
+</script>
+</body>
+</html>

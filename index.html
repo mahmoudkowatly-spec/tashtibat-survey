@@ -21,8 +21,9 @@
   .q .t { font-size:14.5px; margin:0 0 8px; }
   .opts { display:flex; flex-wrap:wrap; gap:10px 16px; }
   .opts label { display:flex; align-items:center; gap:6px; font-size:14px; cursor:pointer; }
-  .opts.col { flex-direction:row; gap:8px 10px; }
-  .opts.col label { padding:7px 12px; border:1px solid var(--line); border-radius:20px; }
+  .opts.col { flex-direction:column; gap:8px; }
+  .opts.col label { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; justify-content:flex-start; }
+  .opts.col label:hover { background:#f2f6fb; }
   .opts.col label:hover { background:#f2f6fb; }
   .scale { display:grid; grid-template-columns:1fr repeat(5, 44px); gap:6px; align-items:center; }
   .scale .stmt { font-size:14px; }
@@ -33,7 +34,8 @@
   .legend { display:grid; grid-template-columns:1fr repeat(5, 44px); gap:6px; font-size:11.5px; color:var(--muted); margin-bottom:6px; }
   button { width:100%; margin-top:18px; padding:14px; font:inherit; font-size:16px; font-weight:700; color:#fff; background:var(--brand); border:0; border-radius:10px; cursor:pointer; }
   button:disabled { opacity:.6; cursor:default; }
-  .err { color:#b3261e; font-size:13.5px; margin-top:10px; display:none; }
+  .err { color:#5b6b7a; font-size:13px; margin-top:10px; display:none; }
+  .err[hidden] { display:none !important; }
   .done { display:none; text-align:center; padding:30px 10px; }
   .done h2 { font-size:20px; }
   footer { text-align:center; font-size:12px; color:var(--muted); margin-top:22px; }
@@ -121,7 +123,7 @@
     </div>
 
     <button type="submit" id="btn">إرسال الرد</button>
-    <p class="err" id="err">حصلت مشكلة في الإرسال. جرّب تاني، أو ابعت الرد على mahmoudkowatly@gmail.com.</p>
+    <p class="err" id="err" hidden>الإرسال ماحصلش. جرّب تاني، ولو المشكلة كررت ابعت ردك على mahmoudkowatly@gmail.com.</p>
 
     <div class="done" id="done">
       <h2>تم إرسال ردك، شكراً لك</h2>
@@ -230,7 +232,7 @@ f.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = document.getElementById('btn');
   const err = document.getElementById('err');
-  err.style.display = 'none';
+  err.style.display = 'none'; err.hidden = true;
   btn.disabled = true;
   btn.textContent = 'جارٍ الإرسال...';
   const fd = new FormData(f);
@@ -253,7 +255,7 @@ f.addEventListener('submit', async (e) => {
   } catch (ex) {
     btn.disabled = false;
     btn.textContent = 'إرسال الرد';
-    err.style.display = 'block';
+    err.style.display = 'block'; err.hidden = false;
   }
 });
 </script>

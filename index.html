@@ -54,8 +54,9 @@
   <div class="card">
     <h2>قبل ما تبدأ</h2>
     <p class="note">الغرض: هذا الاستبيان جزء من بحث علمي في مقرر التجارة الإلكترونية والتسويق الدولي، وهدفه معرفة أي عناصر البيئة التسويقية الإلكترونية للمكاتب الهندسية وشركات التشطيبات تؤثر فعلاً في قرار العميل في محافظة قنا. مفيش إجابة صح وإجابة غلط، والمطلوب رأيك زي ما بتعيشه.</p>
-    <p class="note">السرية: الاستبيان مجهول تماماً — مفيش اسم ولا رقم تليفون ولا أي بيانات تدل عليك، والردود بتتجمع وتتحلل مجمعة وتُستخدم في البحث العلمي بس.</p>
-    <p class="note">الوقت: من 3 إلى 4 دقايق. إكمالك للاستبيان معناه موافقتك على المشاركة، ولك أنك تمتنع عن أي سؤال.</p>
+    <p class="note">المقصود بـ«المكتب أو الشركة» في كل العبارات: الجهة اللي بتقدم خدمة هندسية أو تشطيب — تصميم، إشراف، تنفيذ، تشطيبات، مقايسات وحصر كميات، إدارة مشاريع، أو توريد. جاوب على الخدمة اللي اتعاملت فيها فعلاً.</p>
+    <p class="note">الخصوصية: الردود بدون اسم أو رقم تليفون، وبتوصل لبريد الباحث مباشرة ومش بتنشر، والوصول ليها مقصور على الباحث.</p>
+    <p class="note">الوقت: من 3 إلى 4 دقايق. إكمالك للاستبيان معناه موافقتك على المشاركة. الأسئلة كلها اختيارية ما عدا ثلاثة أساسية: الصفة، نوع الخدمة، وسؤال الفرز — أي سؤال تاني تقدر تسيبه فاضي.</p>
   </div>
 
   <form id="f">
@@ -64,38 +65,57 @@
       <div class="q">
         <p class="t">1) النوع</p>
         <div class="opts">
-          <label><input type="radio" name="النوع" value="ذكر" required> ذكر</label>
+          <label><input type="radio" name="النوع" value="ذكر"> ذكر</label>
           <label><input type="radio" name="النوع" value="أنثى"> أنثى</label>
         </div>
       </div>
       <div class="q">
         <p class="t">2) السن</p>
         <div class="opts">
-          <label><input type="radio" name="السن" value="أقل من 30" required> أقل من 30</label>
+          <label><input type="radio" name="السن" value="أقل من 30"> أقل من 30</label>
           <label><input type="radio" name="السن" value="من 30 إلى 40"> من 30 إلى 40</label>
           <label><input type="radio" name="السن" value="من 41 إلى 50"> من 41 إلى 50</label>
           <label><input type="radio" name="السن" value="أكثر من 50"> أكثر من 50</label>
         </div>
       </div>
       <div class="q">
-        <p class="t">3) الصفة</p>
+        <p class="t">3) الصفة (أساسي)</p>
         <div class="opts">
           <label><input type="radio" name="الصفة" value="مهندس" required> مهندس</label>
           <label><input type="radio" name="الصفة" value="عميل"> عميل</label>
         </div>
       </div>
-    </div>
-
+      <div class="q">
+        <p class="t">4) نوع الخدمة اللي اتعاملت فيها (أساسي — اختار كل اللي ينطبق)</p>
+        <div class="opts col">
+          <label><input type="checkbox" name="نوع الخدمة" value="تصميم" required> تصميم</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="إشراف"> إشراف</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="تنفيذ"> تنفيذ</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="تشطيبات"> تشطيبات</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="مقايسات وحصر كميات"> مقايسات وحصر كميات</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="إدارة مشاريع"> إدارة مشاريع</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="توريد"> توريد</label>
+        </div>
+      </div>
+      <div class="q">
+        <p class="t">5) هل اخترت مكتب أو شركة تشطيب لنفسك قبل كده؟ (أساسي)</p>
+        <div class="opts">
+          <label><input type="radio" name="سؤال الفرز" value="نعم" required> نعم</label>
+          <label><input type="radio" name="سؤال الفرز" value="لا"> لا</label>
+        </div>
+      </div>
     <div class="card">
       <h2>طريقة الإجابة</h2>
       <p class="hint">كل عبارة ليها خمسة اختيارات: موافق بشدة، موافق، محايد، غير موافق، غير موافق بشدة. اختار اختيار واحد بس لكل عبارة.</p>
     </div>
 
     <div class="card" id="axes"></div>
+    <div class="card" id="axis3note" style="display:none"><p class="note">بما إنك جاوبت إنك مش اخترت بنفسك قبل كده، محور «قرار العميل» اتشال من الفورم.</p></div>
 
     <div class="card">
       <h2>سؤال مفتوح (اختياري)</h2>
       <p class="t">إيه أهم حاجة بتتمناها من المكتب أو الشركة قبل التعاقد ومش لاقيها؟</p>
+      <p class="hint">من فضلك متكتبش اسمك أو رقمك في الإجابة.</p>
       <textarea name="السؤال المفتوح" placeholder="اكتب في سطرين لو تحب..."></textarea>
     </div>
 
@@ -114,28 +134,28 @@
 <script>
 const axes = [
   { title: "ثانياً: المحور الأول — البيئة الداخلية للمكتب أو الشركة", key: "ب١", items: [
-    "المكتب أو الشركة يعرض صوراً لأعمال سابقة على صفحة أو حساب واضح يمكن الوصول إليه.",
-    "المكتب أو الشركة يوضح السعر أو نطاق السعر قبل التعاقد، لا بعده.",
-    "المكتب أو الشركة يرد على الاستفسارات بسرعة على واتساب أو الرسائل.",
-    "العاملون في المكتب أو الشركة يتحدثون مع العميل بوضوح واحترام.",
-    "المكتب أو الشركة يوثّق مراحل التنفيذ بالصور ويُرسلها للعميل أولاً بأول.",
-    "المكتب أو الشركة يلتزم بمواعيد الزيارة والتسليم التي وعد بها."
+    "المكتب أو الشركة بيعرض نماذج من شغله (تصميمات، مقايسات، صور تنفيذ) على صفحة أو حساب واضح يسهل الوصول ليه.",
+    "السعر أو نطاق السعر أو قيمة الأتعاب بيكون معلن على الصفحة قبل التعاقد، مش بعد المفاوضة.",
+    "الرد على الاستفسارات على واتساب أو الصفحة بييجي في نفس اليوم.",
+    "اللي بيكلم العميل بيشرح الخطوات والتكلفة بلغة واضحة من غير مبالغة.",
+    "المكتب أو الشركة بينشر شغل جديد بشكل دوري (تصميمات، مقايسات، مراحل تنفيذ)، مش نماذج قديمة بس.",
+    "المواعيد اللي بتتقال قبل التعاقد بتتحقق في التنفيذ."
   ]},
   { title: "ثالثاً: المحور الثاني — البيئة الخارجية", key: "خ١", items: [
-    "تعليقات وآراء العملاء السابقين على الصفحة تؤثر في قراري.",
-    "المنافسون في قنا يعرضون أعمالهم وأسعارهم على الإنترنت، فأقارن بينهم.",
-    "توفّر مواد التشطيب في السوق يحدد الخيارات المتاحة لي فعلاً.",
-    "ارتفاع أسعار مواد البناء والتشطيب أثّر في قراري أو في توقيته.",
-    "سمعة مهنة المقاولات في المنطقة تجعلني أتردد قبل التعامل مع أي مكتب أو شركة.",
-    "سهولة الوصول إلى المكتب أو الشركة (الخريطة، رقم الواتساب) تسهّل قراري."
+    "التعليقات والتقييمات المكتوبة من عملاء سابقين بتأثر في قراري.",
+    "بقارن بين أكتر من مكتب أو شركة على الإنترنت قبل ما أختار.",
+    "الإعلانات والعروض اللي بشوفها على السوشيال ميديا بتوسّع الخيارات اللي أفكر فيها.",
+    "لما بشوف تغيّر في الأسعار المعلنة على الإنترنت، بغيّر توقيت قراري.",
+    "السمعة العامة للمقاولين في المنطقة بتخليني أراجع أي عرض إلكتروني أكتر من مرة.",
+    "سهولة الوصول للمكتب أو الشركة من الموبايل (خريطة، رقم واتساب) بتسهّل اختياري."
   ]},
   { title: "رابعاً: المحور الثالث — قرار العميل", key: "ق١", items: [
-    "قارنت بين أكثر من مكتب أو شركة قبل أن أختار.",
-    "شاهدت أعمال المكتب أو الشركة على الإنترنت قبل أن أتصل به.",
-    "رأي شخص أعرفه في المكتب أو الشركة كان أهم عندي من أي إعلان.",
-    "عرض السعر غير الواضح على الإنترنت جعلني أستبعد بعض المكاتب أو الشركات.",
-    "في النهاية اخترت المكتب أو الشركة الذي وثقت فيه، ولو لم يكن الأرخص.",
-    "أوصيت بالمكتب أو الشركة (أو سأوصي به) لشخص آخر بعد التجربة."
+    "استخدمت الإنترنت في مقارنة أكتر من مكتب أو شركة قبل ما أختار.",
+    "شوفت نماذج من شغل المكتب أو الشركة على الإنترنت قبل ما أتصل.",
+    "رأي شخص أعرفه كان أهم عندي من أي إعلان أو صفحة.",
+    "لما السعر مش بيبان على الصفحة، بشطب المكتب أو الشركة من قايمتي.",
+    "اخترت المكتب أو الشركة اللي وثقت فيها، حتى لو مش الأرخص.",
+    "رشّحت المكتب أو الشركة لشخص تاني بعد التجربة."
   ]}
 ];
 const labels = ["موافق بشدة","موافق","محايد","غير موافق","غير موافق بشدة"];
@@ -143,14 +163,16 @@ const vals = [5,4,3,2,1];
 const host = document.getElementById('axes');
 let n = 0;
 axes.forEach((ax, ai) => {
+  const blk = document.createElement('div');
+  blk.dataset.axis = String(ai);
   const h = document.createElement('h2');
   h.textContent = ax.title;
-  host.appendChild(h);
+  blk.appendChild(h);
   if (ai === 0) {
     const p = document.createElement('p');
     p.className = 'hint';
     p.textContent = 'العبارات من 1 إلى 18. اختر رقماً واحداً لكل عبارة.';
-    host.appendChild(p);
+    blk.appendChild(p);
   }
   ax.items.forEach((stmt, i) => {
     n += 1;
@@ -168,7 +190,7 @@ axes.forEach((ax, ai) => {
       r.type = 'radio';
       r.name = 'ع' + n;
       r.value = String(v);
-      r.required = true;
+      r.required = false;
       lab.appendChild(r);
       const sp = document.createElement('span');
       sp.textContent = labels[vi];
@@ -176,9 +198,21 @@ axes.forEach((ax, ai) => {
       sc.appendChild(lab);
     });
     q.appendChild(sc);
-    host.appendChild(q);
+    blk.appendChild(q);
   });
+  host.appendChild(blk);
 });
+
+function syncAxis3() {
+  const no = document.querySelector('input[name="سؤال الفرز"][value="لا"]').checked;
+  const blk = document.querySelector('#axes [data-axis="2"]');
+  const note = document.getElementById('axis3note');
+  if (!blk) return;
+  blk.style.display = no ? 'none' : '';
+  blk.querySelectorAll('input[type=radio]').forEach(r => { r.disabled = no; if (no) r.checked = false; });
+  if (note) note.style.display = no ? 'block' : 'none';
+}
+document.querySelectorAll('input[name="سؤال الفرز"]').forEach(r => r.addEventListener('change', syncAxis3));
 const f = document.getElementById('f');
 f.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -189,7 +223,10 @@ f.addEventListener('submit', async (e) => {
   btn.textContent = 'جارٍ الإرسال...';
   const fd = new FormData(f);
   const data = { access_key: 'a737356e-4bd4-4898-96fe-d06ecc52ea4a', subject: 'رد استبيان — البيئة التسويقية الإلكترونية (قنا)', from_name: 'استبيان بحث — قنا' };
-  for (const [k, v] of fd.entries()) { data[k] = v; }
+  for (const [k, v] of fd.entries()) {
+    if (Object.prototype.hasOwnProperty.call(data, k)) { data[k] = data[k] + '، ' + v; }
+    else { data[k] = v; }
+  }
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',

@@ -205,15 +205,16 @@ f.addEventListener('submit', async (e) => {
   btn.disabled = true;
   btn.textContent = 'جارٍ الإرسال...';
   const fd = new FormData(f);
-  const data = { _subject: 'رد استبيان — البيئة التسويقية الإلكترونية (قنا)', _template: 'table', _captcha: 'false' };
+  const data = { access_key: 'a737356e-4bd4-4898-96fe-d06ecc52ea4a', subject: 'رد استبيان — البيئة التسويقية الإلكترونية (قنا)', from_name: 'استبيان بحث — قنا', _template: 'table' };
   for (const [k, v] of fd.entries()) { data[k] = v; }
   try {
-    const res = await fetch('https://formsubmit.co/ajax/mahmoudkowatly@gmail.com', {
+    const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     });
-    if (!res.ok) throw new Error('bad');
+    const j = await res.json();
+    if (!res.ok || j.success === false) throw new Error('bad');
     f.querySelectorAll('.card, button').forEach(el => el.style.display = 'none');
     document.getElementById('done').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });

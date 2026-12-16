@@ -88,14 +88,15 @@
       <div class="q">
         <p class="t">4) نوع الخدمة اللي اتعاملت فيها (أساسي — اختار كل اللي ينطبق)</p>
         <div class="opts">
-          <label><input type="checkbox" name="نوع الخدمة" value="تصميم" required> تصميم</label>
-          <label><input type="checkbox" name="نوع الخدمة" value="إشراف"> إشراف</label>
-          <label><input type="checkbox" name="نوع الخدمة" value="تنفيذ"> تنفيذ</label>
-          <label><input type="checkbox" name="نوع الخدمة" value="تشطيبات"> تشطيبات</label>
-          <label><input type="checkbox" name="نوع الخدمة" value="مقايسات وحصر كميات"> مقايسات وحصر كميات</label>
-          <label><input type="checkbox" name="نوع الخدمة" value="إدارة مشاريع"> إدارة مشاريع</label>
-          <label><input type="checkbox" name="نوع الخدمة" value="توريد"> توريد</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="التراخيص" required> التراخيص</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="التصميمات الهندسية"> التصميمات الهندسية</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="تنفيذ الأعمال"> تنفيذ الأعمال</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="التشطيبات (ومنها التشطيب على المفتاح)"> التشطيبات (ومنها التشطيب على المفتاح)</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="الإشراف على التنفيذ"> الإشراف على التنفيذ</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="تقييم الأصول لأغراض البيع والشراء"> تقييم الأصول لأغراض البيع والشراء</label>
+          <label><input type="checkbox" name="نوع الخدمة" value="أخرى" id="svcOther"> أخرى</label>
         </div>
+        <input type="text" id="svcOtherText" name="خدمة أخرى (اكتب)" placeholder="اكتب اسم الخدمة" maxlength="80" style="display:none;margin-top:8px;width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;" disabled>
       </div>
       <div class="q">
         <p class="t">5) هل اخترت مكتب أو شركة تشطيب لنفسك قبل كده؟ (أساسي)</p>
@@ -213,6 +214,17 @@ function syncAxis3() {
   if (note) note.style.display = no ? 'block' : 'none';
 }
 document.querySelectorAll('input[name="سؤال الفرز"]').forEach(r => r.addEventListener('change', syncAxis3));
+
+const svcOther = document.getElementById('svcOther');
+const svcOtherText = document.getElementById('svcOtherText');
+if (svcOther && svcOtherText) {
+  svcOther.addEventListener('change', () => {
+    const on = svcOther.checked;
+    svcOtherText.style.display = on ? 'block' : 'none';
+    svcOtherText.disabled = !on;
+    if (!on) svcOtherText.value = '';
+  });
+}
 const f = document.getElementById('f');
 f.addEventListener('submit', async (e) => {
   e.preventDefault();

@@ -183,7 +183,7 @@ axes.forEach((ax, ai) => {
       const lab = document.createElement('label');
       const r = document.createElement('input');
       r.type = 'radio';
-      r.name = ax.key + '-' + (i + 1);
+      r.name = 'ع' + n;
       r.value = String(v);
       r.required = true;
       lab.appendChild(r);
@@ -205,7 +205,7 @@ f.addEventListener('submit', async (e) => {
   btn.disabled = true;
   btn.textContent = 'جارٍ الإرسال...';
   const fd = new FormData(f);
-  const data = { access_key: 'a737356e-4bd4-4898-96fe-d06ecc52ea4a', subject: 'رد استبيان — البيئة التسويقية الإلكترونية (قنا)', from_name: 'استبيان بحث — قنا', _template: 'table' };
+  const data = { access_key: 'a737356e-4bd4-4898-96fe-d06ecc52ea4a', subject: 'رد استبيان — البيئة التسويقية الإلكترونية (قنا)', from_name: 'استبيان بحث — قنا' };
   for (const [k, v] of fd.entries()) { data[k] = v; }
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
